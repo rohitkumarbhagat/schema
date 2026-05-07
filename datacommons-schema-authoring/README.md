@@ -144,6 +144,82 @@ EX-ID | derived source filenames | snapshot date | refresh notes
 
 That would preserve maintainer traceability while keeping runtime agents fully delinked from live source anchors.
 
+## Reusable Maintenance Prompt
+
+Use this prompt in a future agent session when the skill needs to be regenerated from a fresh schema snapshot or updated after new schema nodes are added.
+
+```text
+You are updating the Data Commons schema authoring skill in this repo.
+
+This is a maintainer/update prompt. Runtime agents that use the skill should still start from `datacommons-schema-authoring/SKILL.md`.
+
+Goal:
+Refresh or extend `datacommons-schema-authoring/` so it remains a self-contained frozen knowledge pack for proposing new Data Commons entities and StatVars from unresolved import concepts.
+
+Start by reading:
+- `datacommons-schema-authoring/README.md`
+- `datacommons-schema-authoring/SKILL.md`
+- `datacommons-schema-authoring/references/example-index.md`
+- the relevant `base-*`, `metric-*`, `domain-*`, and `examples-*` files for the concepts being updated
+
+Choose one mode:
+1. Incremental update: use this when new schema nodes were added and only affected rules/examples should change.
+2. Full regeneration: use this when rebuilding the frozen pack from a fresh schema snapshot.
+
+Important constraints:
+- Do not make runtime agent files depend on live schema files.
+- Do not cite source paths or line numbers as agent-facing evidence.
+- Runtime evidence must use internal example IDs like `EX-DEMO-LITERACY-FRACTION-001`.
+- `core/` and `stat_vars/` source filenames may appear only in `references/maintainer-provenance.md`.
+- Do not remove existing examples unless they are clearly obsolete or replaced, and document the replacement.
+- Preserve progressive disclosure:
+  - `SKILL.md` is the dispatcher and output contract.
+  - `base-*` files hold broad rules.
+  - `metric-*` files route by numeric shape.
+  - `domain-*` files route by semantic vocabulary.
+  - `example-index.md` maps example IDs to files.
+  - `examples-*` files contain compact frozen MCF snippets.
+
+Corpus extraction:
+- Search and summarize `core/` and `stat_vars/`; do not load the whole repo into context.
+- Prefer structured extraction of MCF nodes and properties over ad hoc reading.
+- For each candidate pattern, capture the node shape, fields used, nearby related nodes, and whether the pattern is repeated.
+- Distinguish rules from observations:
+  - `MUST`: required by schema structure or skill output contract.
+  - `PREFER`: dominant convention in bundled examples.
+  - `OBSERVED`: useful repeated pattern, not a hard rule.
+
+When adding examples:
+- Assign a stable ID using `EX-<DOMAIN>-<PATTERN>-<NNN>`.
+- Add the ID to `references/example-index.md`.
+- Add a compact example entry to the correct `references/examples-*.md` file.
+- Include:
+  - Use for
+  - Rules supported
+  - Minimized MCF snippet
+- Cite the new example from the relevant metric/domain/base guide only if it supports a rule.
+- Update `references/maintainer-provenance.md` with snapshot date and source filenames. If possible, maintain a per-example provenance table with `EX-ID`, source filenames, snapshot date, and refresh notes.
+
+When updating rules:
+- Keep rules short and agent-actionable.
+- Do not add broad prose that belongs in examples.
+- Do not duplicate the same rule across many files unless it is needed for routing.
+- If a new pattern crosses domains, choose the primary domain and add cross-reference examples only where needed.
+
+Validation before finishing:
+- `rg "\.mcf:[0-9]+" datacommons-schema-authoring` must return nothing.
+- `rg "core/|stat_vars/" datacommons-schema-authoring/references --glob '!maintainer-provenance.md'` must return nothing.
+- Every `references/*.md` file named in `SKILL.md` must exist.
+- Every `EX-*` ID cited anywhere must be defined exactly once in an `examples-*.md` file.
+- Spot-check the updated concepts by confirming their domain guide, metric guide, example entry, and example-index row agree.
+
+Final response:
+- Summarize what changed.
+- List new or updated example IDs.
+- Report validation results.
+- Call out any known coverage gaps or provenance limitations.
+```
+
 ## How To Check The Skill
 
 After edits, run these checks:
