@@ -6,10 +6,11 @@ Read this file for every Data Commons schema authoring task.
 
 - `MUST`: Propose schema only after existing Data Commons matching has failed.
 - `MUST`: Keep observation place, observation date, provenance, and unit handling outside the StatVar unless the concept itself requires them.
-- `MUST`: Cite evidence for each non-obvious modeling choice.
+- `MUST`: Cite bundled internal example IDs for each non-obvious modeling choice.
+- `MUST`: Use bundled examples as frozen guidance. Do not depend on live schema files, source file paths, or line numbers at runtime.
 - `PREFER`: Reuse existing classes, properties, enum classes, enum values, measurement methods, and qualifiers before proposing new ones.
 - `PREFER`: Use compact MCF nodes. Add `name` and `description` when they disambiguate a new entity or when close examples do so.
-- `OBSERVED`: Many StatVar files omit `name`; many core schema/entity files include `name` and often `description`.
+- `OBSERVED`: Many StatVar examples omit `name`; many entity examples include `name` and often `description`.
 
 ## MCF Shape
 
@@ -36,18 +37,18 @@ gender: dcid:Female
 ## Prefixes
 
 - `MUST`: Use a stable Data Commons identifier as the node id.
-- `PREFER`: Use `dcid:` or `dcs:` consistently with nearby examples. Existing files use both for Data Commons nodes.
+- `PREFER`: Use `dcid:` or `dcs:` consistently inside a proposed node. Bundled examples show both for Data Commons nodes.
 - `PREFER`: Use `schema:` for schema.org classes/properties already present in Data Commons examples, such as `schema:Person` or `schema:HousingUnit`.
-- `OBSERVED`: Source-specific code nodes sometimes use path-like IDs, such as `dcid:NAICS/321_327-339` in `core/naics_enums.mcf`.
+- `OBSERVED`: Source-specific code nodes may use path-like IDs for external code systems. Evidence: `EX-ENTITY-SOURCE-CODE-001`.
 
 ## DCID Naming
 
 - `PREFER`: Build StatVar DCIDs from semantic tokens in this order: metric/stat cue, measured property or activity, population type, major constraints, denominator or qualifier.
 - `PREFER`: Use existing enum/property names as tokens instead of raw source labels.
 - `PREFER`: Keep source prefixes only when the concept is source-specific and not a reusable semantic concept.
-- `OBSERVED`: Ratio StatVars often include `AsAFractionOf` or `AsFractionOf` plus the denominator StatVar in the DCID.
-- `OBSERVED`: CPI StatVars include tokens such as `ConsumerPriceIndex_ConsumerGoodsAndServices_*`.
-- `OBSERVED`: Some generated files have long DCIDs for every constraint combination. Do not copy that breadth unless the input requires a specific combination.
+- `OBSERVED`: Ratio StatVars often include `AsAFractionOf` plus the denominator StatVar in the DCID. Evidence: `EX-DEMO-LITERACY-FRACTION-001`, `EX-HEALTH-MORTALITY-FRACTION-001`.
+- `OBSERVED`: CPI StatVars include tokens such as `ConsumerPriceIndex_ConsumerGoodsAndServices_*`. Evidence: `EX-PRICE-CPI-LEVEL-001`, `EX-PRICE-CPI-GROWTH-001`.
+- `OBSERVED`: Some generated StatVars have long DCIDs for every constraint combination. Do not copy that breadth unless the input requires a specific combination.
 
 ## Evidence Standard
 
@@ -55,7 +56,7 @@ Each proposal should include evidence like:
 
 ```text
 PREFER: literacy rates use count over denominator with literacyStatus constraint.
-Evidence: stat_vars/india_literacy_statvar.mcf:317
+Evidence: EX-DEMO-LITERACY-FRACTION-001
 ```
 
-Use `references/evidence-index.md` for more anchors. If a live schema repo is available, you may spot-check anchors, but this skill is designed to be usable without live repo access.
+Use `references/example-index.md` to find example IDs and load only the example file needed for the proposal.

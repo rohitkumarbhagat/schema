@@ -1,31 +1,16 @@
-# Domain: Energy
+# Domain Guide: Energy
 
-Read this for fuels, electricity, energy production, consumption, generation, capacity, renewable/nonrenewable sources, petroleum, coal, nuclear, and energy sectors.
-
-## Cues
-
-Energy, electricity, fuel, coal, petroleum, natural gas, renewable, generation, production, consumption, capacity, sector, source, power plant, refinery.
+Use this for fuel, electricity, energy consumption, energy production, generation, capacity, and sector slices.
 
 ## Rules
 
-- `MUST`: Distinguish physical energy amount, economic value, and facility count.
-- `PREFER`: Use `Fuel`, `Electricity`, `Energy`, or sector/activity populations according to the source concept.
-- `PREFER`: Use `fuelType`, `energySource`, `consumingSector`, `economicSector`, and related constraints for slices.
-- `PREFER`: Use `consumption`, `generation`, `production`, `capacity`, or `amount` as measured properties according to nearby examples.
-- `PREFER`: Use denominators for per-capita, per-GDP, or share-of-total energy metrics.
-- `OBSERVED`: Energy files often create source-specific StatVars for EIA petroleum, total energy, electricity, and coal.
+- `PREFER`: Use energy or electricity population types for consumption, production, and generation amounts.
+- `PREFER`: Put fuel type, energy source, generating technology, and consuming sector into explicit constraints when supplied.
+- `PREFER`: Use `amount` for broad energy quantities and a price property for retail energy prices.
+- `OBSERVED`: Energy examples often distinguish consuming sector from fuel or source category.
 
-## Examples
+## Examples To Load
 
-- `core/energy.mcf`: reusable energy, fuel, electricity, source, and sector vocabulary.
-- `stat_vars/EIA_TotalEnergy_statvars.mcf`: total energy production/consumption patterns.
-- `stat_vars/eia_electricity.mcf`: electricity generation and sector constraints.
-- `stat_vars/EIA_Petroleum_statvars.mcf`: petroleum product and fuel constraints.
-- `stat_vars/india_energy_stat_vars.mcf`: India energy StatVars using fuel and sector slices.
-- `stat_vars/manual_wdi_stat_vars.mcf:678`: energy amount denominators in WDI ratios.
-
-## Mistakes
-
-- Do not use `EconomicActivity` just because the source is economic if the measured thing is physical energy generation or consumption.
-- Do not turn fuel type into measured property when examples use `fuelType` as a constraint.
-- Do not omit sector constraints for sector-specific consumption/generation.
+- Energy consumption amount: `EX-ENERGY-CONSUMPTION-001`.
+- Electricity generation amount: `EX-ENERGY-ELECTRICITY-GENERATION-001`.
+- Retail electricity price: `EX-PRICE-RETAIL-001`.

@@ -10,8 +10,8 @@ Read this for every StatisticalVariable proposal.
 - `MUST`: Put dataset dimensions that define the measured population as constraint properties on the StatVar.
 - `MUST`: Do not put observation date, observation place, source URL, or unit in the StatVar constraints.
 - `PREFER`: Use `statType: dcid:measuredValue` for direct measurements and counts.
-- `PREFER`: Use `measurementQualifier` for nominal, real, adjusted, seasonal, monthly, annual, or method-like qualifiers when nearby examples do so.
-- `OBSERVED`: Generated StatVars often use `dcid:` while older/manual files may use `dcs:` for the same core nodes.
+- `PREFER`: Use `measurementQualifier` for nominal, real, adjusted, seasonal, monthly, annual, or method-like qualifiers when bundled examples do so.
+- `OBSERVED`: Generated StatVars often use `dcid:` while older/manual examples may use `dcs:` for the same core nodes.
 
 ## Field Mapping
 
@@ -33,20 +33,12 @@ Use this decomposition before writing MCF:
 - `statType`: how the measured values are summarized, such as `measuredValue`, `meanValue`, `medianValue`, `growthRate`, `marginOfError`, `sampleSize`, or percentile values.
 - Constraint properties: semantic dimensions such as `age`, `gender`, `race`, `schoolGradeLevel`, `consumerGoodsCategory`, `naics`, `medicalCondition`, `causeOfDeath`, `tradePartner`.
 
-Core anchors:
-
-- `core/schema.mcf:14`: `populationType`, range is `schema:Class`.
-- `core/schema.mcf:43`: `measuredProperty`.
-- `core/dcschema.mcf:2743`: `statType`.
-- `core/dcschema.mcf:2700`: `measurementDenominator`.
-- `core/dcschema.mcf:523`: `age`, range includes `QuantityRange`.
-
 ## Choosing Constraint Properties
 
-- `PREFER`: If the source field is a categorical slice of the population, model it as a constraint property.
-- `PREFER`: If the source field is a measurement method or qualifier, use `measurementMethod` or `measurementQualifier` rather than a constraint.
-- `PREFER`: If the source field names a denominator, create or reuse a denominator StatVar and use `measurementDenominator`.
-- `PREFER`: Use range-compatible enum/value nodes. For example, age constraints should point to quantity range nodes such as `Years7Onwards`, not free text.
+- `PREFER`: If the source field is a categorical slice of the population, model it as a constraint property. Evidence: `EX-DEMO-AGE-GENDER-COUNT-001`, `EX-EDU-STUDENT-ENROLLMENT-001`.
+- `PREFER`: If the source field is a measurement method or qualifier, use `measurementMethod` or `measurementQualifier` rather than a constraint. Evidence: `EX-ECON-GDP-AMOUNT-001`, `EX-PRICE-CPI-LEVEL-001`.
+- `PREFER`: If the source field names a denominator, create or reuse a denominator StatVar and use `measurementDenominator`. Evidence: `EX-DEMO-LITERACY-FRACTION-001`, `EX-ENV-EMISSIONS-PER-PERSON-001`.
+- `PREFER`: Use range-compatible enum/value nodes. For example, age constraints should point to quantity range nodes such as `Years7Onwards`, not free text. Evidence: `EX-DEMO-LITERACY-FRACTION-001`.
 - `OBSERVED`: Person StatVars commonly constrain by `age`, `gender`, `race`, `educationalAttainment`, `literacyStatus`, `placeOfResidenceClassification`.
 - `OBSERVED`: Education StatVars commonly constrain by `schoolGradeLevel`, `schoolSubject`, `schoolType`, `gender`, `race`, `schoolLocationType`, `disabilityStatus`.
 - `OBSERVED`: CPI StatVars commonly constrain by `consumer`, `consumerGoodsCategory`, and sometimes place-of-residence-style categories.

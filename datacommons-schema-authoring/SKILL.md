@@ -7,15 +7,18 @@ description: Use when an import agent must propose new Data Commons schema entit
 
 Use this skill only after upstream matching has failed to find existing Data Commons concepts. The job is to propose new schema nodes, not to perform entity matching, clean input data, or write directly to the schema repo.
 
+This skill is self-contained. Use the bundled example files listed below, not live schema files. Do not require access to a schema repo at runtime, and do not cite external file paths or line numbers as evidence.
+
 ## Required Workflow
 
 1. Classify each unresolved input as `entity`, `statvar`, or `both`.
 2. For every task, read `references/base-common.md`.
 3. For StatVars, also read `references/base-statvars.md`, then one metric-shape file and one domain file.
 4. For entities, also read `references/base-entities.md`, then the most relevant domain file.
-5. Produce a proposal with MCF, field rationale, evidence, confidence, and unresolved questions.
+5. Use `references/example-index.md` to choose the smallest bundled example set needed for concrete MCF support.
+6. Produce a proposal with MCF, field rationale, evidence, confidence, and unresolved questions.
 
-Do not invent a new class, property, enum, or StatVar shape when an existing bundled example is close enough. Prefer the narrowest proposal that models the input concept.
+Do not invent a new class, property, enum, or StatVar shape when a bundled example is close enough. Prefer the narrowest proposal that models the input concept.
 
 ## Rule Labels
 
@@ -54,7 +57,20 @@ Load one primary domain guide. Load a second domain guide only when the source c
 | housing, rent, civic structure, infrastructure, school facilities | `references/domain-housing-infrastructure.md` |
 | crash, crime, incident, safety, disaster event | `references/domain-crime-safety.md` |
 
-Use `references/evidence-index.md` when you need more example anchors or want to find the bundled evidence source for a rule.
+## Example Routing
+
+Use `references/example-index.md` only as a directory. Load the smallest example file that covers the current rule or proposal.
+
+| Need | Read |
+| --- | --- |
+| Core entities, classes, properties, enum values, units, methods, qualifiers | `references/examples-core-entities.md` |
+| Population, household, age/gender, literacy | `references/examples-statvars-demographics.md` |
+| GDP, income, wages, debt, revenue, remittance | `references/examples-statvars-economy.md` |
+| CPI, inflation, retail price, commodity indexes | `references/examples-statvars-prices.md` |
+| Enrollment, dropout, schools, assessments, faculty | `references/examples-statvars-education.md` |
+| Disease, mortality, births, health fractions, health uncertainty | `references/examples-statvars-health.md` |
+| Emissions, temperature, rainfall, disaster, energy | `references/examples-statvars-environment-energy.md` |
+| Trade, rent, infrastructure, crash, hate crime | `references/examples-statvars-trade-housing-safety.md` |
 
 ## Output Contract
 
@@ -64,8 +80,8 @@ For each proposed node, return:
 2. `classification`: `entity`, `statvar`, or `both`.
 3. `references_loaded`: the reference files used.
 4. `candidate_mcf`: one or more MCF nodes.
-5. `field_rationale`: why each major field was chosen.
-6. `evidence`: source anchors from bundled reference examples, with rule labels.
+5. `field_rationale`: why each major field was chosen, with `MUST`, `PREFER`, or `OBSERVED` labels.
+6. `evidence`: internal bundled example IDs such as `EX-DEMO-LITERACY-FRACTION-001`, not source file anchors.
 7. `confidence`: `high`, `medium`, or `low`.
 8. `open_questions`: only questions that block a reliable proposal.
 
