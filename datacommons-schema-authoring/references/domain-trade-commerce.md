@@ -10,6 +10,12 @@ Use this for imports, exports, trade partner, commodity, product, retail commerc
 - `PREFER`: Use the product/category vocabulary rather than raw source labels for trade products when possible.
 - `OBSERVED`: Trade examples usually make partner/product constraints explicit instead of embedding them only in the DCID.
 
+## Do Not Rules
+
+- `MUST`: Do not encode trade partner, product, or flow direction only in the DCID or `name`. Evidence: `EX-TRADE-TWOWAY-001`, `EX-TRADE-IMPORTS-PRODUCT-001`.
+- `PREFER`: Do not use a generic amount StatVar without trade constraints when the input identifies partner, product, import, or export dimensions. Evidence: `EX-TRADE-IMPORTS-PRODUCT-001`.
+- `PREFER`: Do not use raw source product labels when a reusable product/category node is available.
+
 ## Examples To Load
 
 - Two-way trade with partner: `EX-TRADE-TWOWAY-001`.

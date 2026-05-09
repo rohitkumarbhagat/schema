@@ -10,6 +10,12 @@ Use this when the incoming value is an assessment score, mean score, percentile,
 - `PREFER`: Keep the measured concept the same as the underlying value when modeling uncertainty.
 - `OBSERVED`: Education score StatVars use `assessmentScore` with student constraints such as subject and grade.
 
+## Do Not Rules
+
+- `MUST`: Do not model margin of error or confidence interval values as new measured properties when a stat type captures the uncertainty. Evidence: `EX-HOUSING-RENT-MOE-001`, `EX-HEALTH-CI-FRACTION-001`.
+- `PREFER`: Do not drop the underlying measured property when modeling uncertainty; keep it aligned with the estimate. Evidence: `EX-HOUSING-RENT-MOE-001`.
+- `PREFER`: Do not model assessment scores as counts or generic amounts. Evidence: `EX-EDU-ASSESSMENT-MEAN-001`.
+
 ## Examples To Load
 
 - Mean assessment score: `EX-EDU-ASSESSMENT-MEAN-001`.

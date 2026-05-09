@@ -10,6 +10,12 @@ Use this when the incoming value is money, GDP, income, wages, debt, revenue, re
 - `PREFER`: Use domain constraints for slices such as `activitySource`, `naics`, `transferType`, `revenueSource`, `tradePartner`, `consumingSector`, or product category.
 - `OBSERVED`: Amount StatVars often start with `Amount_`, but domain-specific amount values may start with `Median_`, `Mean_`, or a property-specific token.
 
+## Do Not Rules
+
+- `MUST`: Do not conflate an amount level with growth or percent change; route growth concepts to the indexes/growth guide. Evidence: `EX-ECON-GDP-GROWTH-001`.
+- `PREFER`: Do not model nominal, real, adjusted, monthly, or annual treatment as raw source constraints when `measurementQualifier` fits. Evidence: `EX-ECON-GDP-AMOUNT-001`.
+- `PREFER`: Do not use generic `amount` when a more specific measured property is supported by examples, such as `income`, `wagesDaily`, `grossRent`, or `retailPrice`. Evidence: `EX-ECON-WAGES-001`, `EX-HOUSING-RENT-MEDIAN-001`.
+
 ## Examples To Load
 
 - Nominal GDP amount: `EX-ECON-GDP-AMOUNT-001`.

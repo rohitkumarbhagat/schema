@@ -9,6 +9,12 @@ Use this for fuel, electricity, energy consumption, energy production, generatio
 - `PREFER`: Use `amount` for broad energy quantities and a price property for retail energy prices.
 - `OBSERVED`: Energy examples often distinguish consuming sector from fuel or source category.
 
+## Do Not Rules
+
+- `MUST`: Do not collapse fuel type, energy source, generation technology, or consuming sector into raw labels only. Evidence: `EX-ENERGY-CONSUMPTION-001`, `EX-ENERGY-ELECTRICITY-GENERATION-001`.
+- `PREFER`: Do not use a broad energy amount shape for retail price values. Evidence: `EX-PRICE-RETAIL-001`.
+- `PREFER`: Do not use electricity-specific population for non-electricity energy concepts unless the source concept is explicitly electricity. Evidence: `EX-ENERGY-CONSUMPTION-001`, `EX-ENERGY-ELECTRICITY-GENERATION-001`.
+
 ## Examples To Load
 
 - Energy consumption amount: `EX-ENERGY-CONSUMPTION-001`.

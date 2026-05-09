@@ -12,6 +12,14 @@ Read this file for every Data Commons schema authoring task.
 - `PREFER`: Use compact MCF nodes. Add `name` and `description` when they disambiguate a new entity or when close examples do so.
 - `OBSERVED`: Many StatVar examples omit `name`; many entity examples include `name` and often `description`.
 
+## Do Not Rules
+
+- `MUST`: Do not cite live schema file paths, line numbers, or source-anchor strings as agent-facing evidence.
+- `MUST`: Do not make a proposal depend on runtime access to the schema repo.
+- `MUST`: Do not present an `OBSERVED` pattern as a hard schema requirement.
+- `PREFER`: Do not create a new node when an existing bundled example shows a reusable class, property, enum, method, qualifier, or StatVar shape.
+- `PREFER`: Do not copy every source dimension into a StatVar; include only dimensions that define the measured concept.
+
 ## MCF Shape
 
 Common node form:

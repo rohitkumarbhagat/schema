@@ -13,6 +13,14 @@ Read this for every StatisticalVariable proposal.
 - `PREFER`: Use `measurementQualifier` for nominal, real, adjusted, seasonal, monthly, annual, or method-like qualifiers when bundled examples do so.
 - `OBSERVED`: Generated StatVars often use `dcid:` while older/manual examples may use `dcs:` for the same core nodes.
 
+## Do Not Rules
+
+- `MUST`: Do not encode subgroup dimensions only in the DCID or `name`; add explicit constraint properties. Evidence: `EX-DEMO-AGE-GENDER-COUNT-001`.
+- `MUST`: Do not put observation date, observation place, source URL, raw file name, or unit in StatVar constraints.
+- `MUST`: Do not put denominator text in `name` or `description` without `measurementDenominator` when the value is a rate, share, percent, or per-value metric. Evidence: `EX-DEMO-LITERACY-FRACTION-001`.
+- `PREFER`: Do not use `measurementQualifier` for true population slices; use constraint properties. Evidence: `EX-EDU-STUDENT-ENROLLMENT-001`.
+- `PREFER`: Do not leave placeholders, free-text constraints, or unresolved raw source labels in final MCF.
+
 ## Field Mapping
 
 Use this decomposition before writing MCF:

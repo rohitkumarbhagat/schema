@@ -14,6 +14,15 @@ Read this when unresolved source codes require new Data Commons entities, enum v
 - `PREFER`: Use slash DCIDs for external code systems when bundled examples do so, such as `NAICS/111110`, `ICD10/A00.0`, or source-specific code IDs.
 - `PREFER`: Use `measurementMethod` for source/methodology and `measurementQualifier` for post-processing or status such as adjusted, annual, nominal, real, weighted, or suppressed. Evidence: `EX-ENTITY-METHOD-001`, `EX-ENTITY-QUALIFIER-001`.
 
+## Do Not Rules
+
+- `MUST`: Do not create a property when the unresolved value only needs a new enum instance. Evidence: `EX-ENTITY-ENUM-INSTANCE-001`.
+- `MUST`: Do not type enum instances directly to `schema:Enumeration`; type them to their enum class. Evidence: `EX-ENTITY-ENUM-INSTANCE-001`.
+- `PREFER`: Do not create a reusable general enum for a source-specific code list unless examples show the vocabulary is shared. Evidence: `EX-ENTITY-ENUM-CLASS-001`.
+- `PREFER`: Do not encode a source column name as a Data Commons property without checking whether it is semantic or source metadata. Evidence: `EX-ENTITY-PROPERTY-001`.
+- `PREFER`: Do not model a numeric metric as an enum entity; numeric metrics usually become StatVars.
+- `PREFER`: Do not put units on StatVars just because the source has a unit column; units are usually observation-level or unit entities. Evidence: `EX-ENTITY-UNIT-001`.
+
 ## Entity Shapes
 
 Property:
@@ -63,11 +72,3 @@ description: "Short definition."
 - Unit entity shape: `EX-ENTITY-UNIT-001`.
 - Measurement method shape: `EX-ENTITY-METHOD-001`.
 - Measurement qualifier shape: `EX-ENTITY-QUALIFIER-001`.
-
-## Common Mistakes
-
-- Do not create a new property when the input only needs a new value for an existing property.
-- Do not create a reusable general enum for a source-specific code list unless examples show that vocabulary is shared.
-- Do not encode a source column name as a Data Commons property without checking whether it is semantic or just source metadata.
-- Do not model a numeric metric as an enum entity; numeric metrics usually become StatVars.
-- Do not put units on StatVars just because the source has a unit column; units are usually observation-level or unit entities.

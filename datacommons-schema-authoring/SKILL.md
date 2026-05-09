@@ -16,7 +16,8 @@ This skill is self-contained. Use the bundled example files listed below, not li
 3. For StatVars, also read `references/base-statvars.md`, then one metric-shape file and one domain file.
 4. For entities, also read `references/base-entities.md`, then the most relevant domain file.
 5. Use `references/example-index.md` to choose the smallest bundled example set needed for concrete MCF support.
-6. Produce a proposal with MCF, field rationale, evidence, confidence, and unresolved questions.
+6. Check the relevant `Do Not Rules` sections before finalizing the proposal.
+7. Produce a proposal with MCF, field rationale, avoided anti-patterns, evidence, confidence, and unresolved questions.
 
 Do not invent a new class, property, enum, or StatVar shape when a bundled example is close enough. Prefer the narrowest proposal that models the input concept.
 
@@ -81,9 +82,10 @@ For each proposed node, return:
 3. `references_loaded`: the reference files used.
 4. `candidate_mcf`: one or more MCF nodes.
 5. `field_rationale`: why each major field was chosen, with `MUST`, `PREFER`, or `OBSERVED` labels.
-6. `evidence`: internal bundled example IDs such as `EX-DEMO-LITERACY-FRACTION-001`, not source file anchors.
-7. `confidence`: `high`, `medium`, or `low`.
-8. `open_questions`: only questions that block a reliable proposal.
+6. `do_not_rules_applied`: concise list of negative rules checked, especially for ambiguous concepts.
+7. `evidence`: internal bundled example IDs such as `EX-DEMO-LITERACY-FRACTION-001`, not source file anchors.
+8. `confidence`: `high`, `medium`, or `low`.
+9. `open_questions`: only questions that block a reliable proposal.
 
 Use this MCF skeleton for a StatVar unless a metric guide shows a stronger pattern:
 

@@ -11,6 +11,12 @@ Use this for GDP, national accounts, income, wages, debt, revenue, finance, remi
 - `PREFER`: Put industry slices in `naics`, government debt slices in `debtType`, budget slices in `revenueSource`, and remittance slices in `transferType`.
 - `OBSERVED`: Income and wage examples can use `Person` or `Household` depending on the entity receiving the income.
 
+## Do Not Rules
+
+- `MUST`: Do not conflate GDP amount and GDP growth; GDP growth uses `growthRate` and `comparisonPeriod`. Evidence: `EX-ECON-GDP-GROWTH-001`.
+- `PREFER`: Do not put nominal, real, or adjusted treatment into ad hoc constraint properties when `measurementQualifier` fits. Evidence: `EX-ECON-GDP-AMOUNT-001`, `EX-ECON-GDP-INDUSTRY-001`.
+- `PREFER`: Do not hide industry, debt type, revenue source, or transfer type only in the DCID. Evidence: `EX-ECON-GDP-INDUSTRY-001`, `EX-ECON-DEBT-001`.
+
 ## Examples To Load
 
 - Nominal GDP amount: `EX-ECON-GDP-AMOUNT-001`.

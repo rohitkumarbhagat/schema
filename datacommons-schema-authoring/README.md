@@ -27,7 +27,8 @@ For every unresolved input concept:
 5. Pick one metric guide if the concept has a numeric value shape.
 6. Pick one domain guide based on the concept vocabulary.
 7. Use `references/example-index.md` to find the smallest concrete example file.
-8. Cite bundled `EX-*` IDs in the output evidence.
+8. Check the `Do Not Rules` sections in the loaded files.
+9. Cite bundled `EX-*` IDs in the output evidence and list avoided anti-patterns in `do_not_rules_applied`.
 
 Example routing:
 
@@ -44,13 +45,13 @@ Example routing:
 
 Base files are always-applicable instruction files.
 
-- `base-common.md`: common MCF, DCID, evidence, and proposal rules.
-- `base-statvars.md`: StatVar anatomy and field-decision rules.
-- `base-entities.md`: class, property, enum, unit, method, and qualifier rules.
+- `base-common.md`: common MCF, DCID, evidence, proposal, and do-not rules.
+- `base-statvars.md`: StatVar anatomy, field-decision, and do-not rules.
+- `base-entities.md`: class, property, enum, unit, method, qualifier, and do-not rules.
 
 ### Metric Files
 
-Metric files answer: what numeric shape is this?
+Metric files answer: what numeric shape is this, and what shape mistakes must be avoided?
 
 - `metric-counts.md`: counts and totals.
 - `metric-amounts.md`: money, value, production, consumption, trade, rent.
@@ -60,7 +61,7 @@ Metric files answer: what numeric shape is this?
 
 ### Domain Files
 
-Domain files answer: what vocabulary and modeling conventions apply?
+Domain files answer: what vocabulary and modeling conventions apply, and what domain mistakes must be avoided?
 
 They cover demographics, economy, prices, education, health, environment, energy, trade, housing, infrastructure, crime, and safety.
 
@@ -204,6 +205,7 @@ When updating rules:
 - Keep rules short and agent-actionable.
 - Do not add broad prose that belongs in examples.
 - Do not duplicate the same rule across many files unless it is needed for routing.
+- Preserve and update `Do Not Rules` when a new pattern introduces a likely anti-pattern.
 - If a new pattern crosses domains, choose the primary domain and add cross-reference examples only where needed.
 
 Validation before finishing:
